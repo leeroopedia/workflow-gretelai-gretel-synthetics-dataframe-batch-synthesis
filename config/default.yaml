@@ -1,0 +1,29 @@
+# Default configuration for DataFrame Batch Synthesis
+#
+# These parameters control the LSTM training and generation pipeline.
+# Each batch inherits these settings unless overridden.
+
+# --- Data Settings ---
+field_delimiter: ","        # Delimiter between columns in training CSV
+batch_size_columns: 15      # Max columns per batch (for uniform splitting)
+use_clustering: false       # Use correlation-based clustering instead of uniform splits
+
+# --- Training Settings ---
+epochs: 100                 # Max training epochs per batch
+batch_size: 64              # Samples per gradient update
+seq_length: 100             # Max sequence length for LSTM input
+embedding_dim: 256          # Embedding vector dimension
+rnn_units: 256              # LSTM hidden units
+learning_rate: 0.01         # Learning rate
+dropout_rate: 0.2           # Dropout fraction
+early_stopping: true        # Stop training when model stops improving
+early_stopping_patience: 5  # Epochs to wait before stopping
+dp: false                   # Enable differential privacy
+
+# --- Generation Settings ---
+gen_lines: 0                # Lines to generate (0 = same as training rows)
+max_invalid: 1000           # Max invalid lines before stopping generation
+parallelism: 0              # 0 = use all CPUs
+
+# --- Clustering Settings (when use_clustering is true) ---
+clustering_method: "single" # Scipy linkage method
